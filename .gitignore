@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+vendor/
+data/*.db*
+_work/
+/report/
+/output/

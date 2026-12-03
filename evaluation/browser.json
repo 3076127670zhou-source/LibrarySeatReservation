@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "login screen and registration",
+    "seat selection and full booking/check-in/finish workflow",
+    "future booking",
+    "change seats across rooms with a fixed date and slot",
+    "cancellation confirmation and release",
+    "mobile seat map and layout",
+    "administrator charts, resources and reservation search"
+  ],
+  "errors": [],
+  "viewports": [
+    "1440x1050",
+    "390x844"
+  ],
+  "generated_at": "2026-12-01T10:33:16.538Z"
+}

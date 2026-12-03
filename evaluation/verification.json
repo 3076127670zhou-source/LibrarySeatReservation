@@ -1,0 +1,8 @@
+{
+  "tests": 25,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "generated_at": "2026-12-01T18:32:58",
+  "scope": "Isolated Flask HTTP, SQLite integrity, transaction rollback and two-connection concurrency"
+}

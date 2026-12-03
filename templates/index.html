@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="校园图书馆座位查询、预约、签到与使用管理">
+  <title>栖阅 · 图书馆座位预约</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div id="boot" class="boot" role="status">正在连接图书馆…</div>
+  <section id="auth-screen" class="auth-screen" hidden>
+    <aside class="auth-aside">
+      <a class="brand brand-light" href="/" aria-label="栖阅首页"><span class="brand-mark">栖</span><span>栖阅<small>LIBRARY SEAT</small></span></a>
+      <div class="auth-intro"><span class="eyebrow light">校园图书馆</span><h1>图书馆<br>座位预约</h1><p>选择自习室、日期和时段，<br>为下一次学习安排好座位。</p></div>
+      <div class="mini-plan" aria-hidden="true"><div class="mini-window"></div><div class="mini-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="auth-hours"><span>开放时间</span><strong>08:00 — 22:00</strong></div>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="账号操作"><button id="login-tab" role="tab" aria-selected="true" class="active">登录</button><button id="register-tab" role="tab" aria-selected="false">注册学生账号</button></div>
+        <h2 id="auth-title">欢迎来到栖阅</h2><p class="muted" id="auth-subtitle">登录后查询和预约图书馆座位。</p>
+        <form id="auth-form">
+          <label>学号 / 账号<input name="student_no" id="student-no" autocomplete="username" required maxlength="24" placeholder="请输入学号或账号"></label>
+          <label id="name-field" hidden>姓名<input name="display_name" autocomplete="name" maxlength="30" placeholder="请输入姓名"></label>
+          <label>密码<input name="password" id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="至少 8 个字符"></label>
+          <p id="auth-error" class="form-error" role="alert"></p><button class="button primary full" id="auth-submit" type="submit">登录</button>
+        </form>
+        <div class="demo-box"><strong>本地演示账号</strong><p>学生 student01 · 管理员 admin<br>统一密码 Study2026!</p><div class="demo-actions"><button type="button" data-demo="student01">填入学生账号</button><button type="button" data-demo="admin">填入管理员账号</button></div><small>首次启动含模拟预约数据，供功能演示。</small></div>
+      </div>
+    </main>
+  </section>
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="栖阅首页"><span class="brand-mark">栖</span><span>栖阅<small>LIBRARY SEAT</small></span></a>
+      <div class="nav-caption">学习空间</div><nav id="navigation" aria-label="主导航"></nav>
+      <div class="sidebar-bottom"><div class="hours"><span class="open-dot"></span>每日开放 08:00–22:00</div><div class="profile"><span id="avatar" class="avatar"></span><div><strong id="profile-name"></strong><small id="profile-role"></small></div><button class="logout" id="logout-button" title="退出登录" aria-label="退出登录">↪</button></div></div>
+    </aside>
+    <div class="workspace"><header class="topbar"><span id="breadcrumb">座位预约</span><div><span class="environment">本地演示</span><time id="header-date"></time></div></header><main id="main-content" class="main-content" tabindex="-1"></main><footer class="app-footer">栖阅 · 校园图书馆座位预约系统<span>所有时间均为北京时间 UTC+8</span></footer></div>
+  </div>
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title"><form method="dialog"><button class="dialog-close" aria-label="关闭">×</button></form><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

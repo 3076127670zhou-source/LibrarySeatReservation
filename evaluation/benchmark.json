@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-01T18:32:58",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "method": "Synthetic completed history; 5 warmups and 31 runs; median and nearest-rank p95; unique indexes retained; identical result assertion; isolated databases",
+  "limitations": "Warm-cache local SELECT timings exclude HTTP, network, write contention and deployment effects. Two reader workloads do not establish production scalability.",
+  "results": [
+    {
+      "records": 1000,
+      "query": "student_history",
+      "before": {
+        "median_ms": 0.0788,
+        "p95_ms": 0.1961,
+        "rows": 1,
+        "query_plan": [
+          "SCAN r",
+          "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH rm USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "after": {
+        "median_ms": 0.0612,
+        "p95_ms": 0.0927,
+        "rows": 1,
+        "query_plan": [
+          "SEARCH r USING INDEX idx_reservations_user_date (user_id=?)",
+          "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH rm USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+        ]
+      },
+      "speedup": 1.29
+    },
+    {
+      "records": 1000,
+      "query": "daily_status_count",
+      "before": {
+        "median_ms": 0.1562,
+        "p95_ms": 0.2453,
+        "rows": 1,
+        "query_plan": [
+          "SCAN reservations",
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      },
+      "after": {
+        "median_ms": 0.0646,
+        "p95_ms": 0.079,
+        "rows": 1,
+        "query_plan": [
+          "SEARCH reservations USING COVERING INDEX idx_reservations_date_slot_status (booking_date=? AND slot_id=?)"
+        ]
+      },
+      "speedup": 2.42
+    },
+    {
+      "records": 10000,
+      "query": "student_history",
+      "before": {
+        "median_ms": 0.2266,
+        "p95_ms": 0.2843,
+        "rows": 10,
+        "query_plan": [
+          "SCAN r",
+          "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH rm USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "after": {
+        "median_ms": 0.0723,
+        "p95_ms": 0.121,
+        "rows": 10,
+        "query_plan": [
+          "SEARCH r USING INDEX idx_reservations_user_date (user_id=?)",
+          "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH rm USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+        ]
+      },
+      "speedup": 3.13
+    },
+    {
+      "records": 10000,
+      "query": "daily_status_count",
+      "before": {
+        "median_ms": 0.288,
+        "p95_ms": 0.3117,
+        "rows": 1,
+        "query_plan": [
+          "SCAN reservations",
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      },
+      "after": {
+        "median_ms": 0.0609,
+        "p95_ms": 0.0673,
+        "rows": 1,
+        "query_plan": [
+          "SEARCH reservations USING COVERING INDEX idx_reservations_date_slot_status (booking_date=? AND slot_id=?)"
+        ]
+      },
+      "speedup": 4.73
+    },
+    {
+      "records": 100000,
+      "query": "student_history",
+      "before": {
+        "median_ms": 11.2801,
+        "p95_ms": 12.1419,
+        "rows": 12,
+        "query_plan": [
+          "SCAN r",
+          "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH rm USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ]
+      },
+      "after": {
+        "median_ms": 0.0809,
+        "p95_ms": 0.1559,
+        "rows": 12,
+        "query_plan": [
+          "SEARCH r USING INDEX idx_reservations_user_date (user_id=?)",
+          "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)",
+          "SEARCH rm USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+        ]
+      },
+      "speedup": 139.43
+    },
+    {
+      "records": 100000,
+      "query": "daily_status_count",
+      "before": {
+        "median_ms": 12.0655,
+        "p95_ms": 12.8004,
+        "rows": 1,
+        "query_plan": [
+          "SCAN reservations",
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      },
+      "after": {
+        "median_ms": 0.0618,
+        "p95_ms": 0.1028,
+        "rows": 1,
+        "query_plan": [
+          "SEARCH reservations USING COVERING INDEX idx_reservations_date_slot_status (booking_date=? AND slot_id=?)"
+        ]
+      },
+      "speedup": 195.23
+    }
+  ]
+}
